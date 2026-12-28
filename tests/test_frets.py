@@ -20,6 +20,42 @@ def test_d_et_rel(n, expected):
     np.testing.assert_allclose(frets.distance_et(n, L=1), expected, rtol=1e-4)
 
 
+@pytest.mark.parametrize("n", [1, 5, 12, 24, 37])
+def test_fret_from_distance_round_trip(n):
+    d = frets.distance_et(n, L=650)
+    assert frets.fret_from_distance(d, L=650) == pytest.approx(n)
+
+
+def test_fret_from_distance():
+    assert frets.fret_from_distance(0, L=650) == 0
+    assert frets.fret_from_distance("32.5 cm", L="650 mm") == pytest.approx(12)
+    assert frets.fret_from_distance(12, L='24"') == pytest.approx(12)
+    assert frets.fret_from_distance(1 - 2 ** (-5.5 / 12), L=1) == pytest.approx(5.5)
+    with pytest.raises(pint.DimensionalityError):
+        frets.fret_from_distance("1 kg", L="650 mm")
+
+
+@pytest.mark.parametrize("d", [-1, 650, 700, np.inf, np.nan])
+def test_fret_from_distance_out_of_range(d):
+    with pytest.raises(ValueError):
+        frets.fret_from_distance(d, L=650)
+
+
+def test_fret_cli():
+    from typer.testing import CliRunner
+
+    from stringcalc.cli import app
+
+    runner = CliRunner()
+    result = runner.invoke(app, ["fret", "32.5 cm", "-L", "650 mm"])
+    assert result.exit_code == 0, result.output
+    assert float(result.output) == pytest.approx(12)
+    nearest = runner.invoke(app, ["fret", "36", "-L", "650", "--nearest"])
+    assert nearest.exit_code == 0, nearest.output
+    assert nearest.output.strip() == "1"
+    assert runner.invoke(app, ["fret", "650", "-L", "650"]).exit_code == 2
+
+
 def test_ds_et_rel():
     ret = frets.distances(N=24, L=1)
     assert ret.loc[12].d == 0.5

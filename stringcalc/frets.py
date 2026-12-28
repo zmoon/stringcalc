@@ -9,6 +9,8 @@ For example:
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import numpy.typing as npt  # v1.21 needed
 import pandas as pd
@@ -52,6 +54,27 @@ def distance_et(
     if isinstance(L_norm, Quantity):
         return ureg.Quantity(L_norm.magnitude * factor, L_norm.units)
     return (L_norm * factor).astype(np.float64)
+
+
+def fret_from_distance(d: float | QLike, *, L: float | QLike) -> float:
+    """Return the fractional equal-temperament fret number at distance d from the nut.
+
+    The nut is fret zero. The distance must be less than the scale length L.
+    If only one input has length units, the other uses those same units.
+    """
+    length = _normalize_input(L, "[length]")
+    _check_positive(length, "L")
+    distance = _normalize_input(d, "[length]")
+    if isinstance(distance, Quantity):
+        if isinstance(length, Quantity):
+            distance = distance.to(length.units)
+        distance = float(distance.magnitude)
+    if isinstance(length, Quantity):
+        length = float(length.magnitude)
+    if not 0 <= distance < length:
+        raise ValueError("Distance from the nut must satisfy 0 <= d < L")
+
+    return -12 * math.log1p(-distance / length) / math.log(2)
 
 
 def distances(N: int, *, L: float | QLike, method: str = "et") -> pd.DataFrame:
