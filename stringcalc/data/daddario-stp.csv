@@ -224,6 +224,7 @@ U1AQFBW043,0.00028997,0.043,Classical Guitar,80/20 Bronze,NYLBW
 U1AQFBW044,0.00030792,0.044,Classical Guitar,80/20 Bronze,NYLBW
 NYL024W,6.7841e-05,0.024,"Classical Guitar, Other Instruments, Ukulele",Silver Plated Copper,NYLW
 NYL025W,6.7841e-05,0.025,"Classical Guitar, Other Instruments, Ukulele",Silver Plated Copper,NYLW
+NYL031W,0.00011042,0.031,"Classical Guitar, Other Instruments, Ukulele",Silver Plated Copper,NYLW
 NYL041W,0.00024721,0.041,"Classical Guitar, Other Instruments, Ukulele",Silver Plated Copper,NYLW
 NYL056W,0.0005456,0.056,"Classical Guitar, Other Instruments, Ukulele",Silver Plated Copper,NYLW
 U1AQFS1032,0.00013604,0.032,Other Instruments,Silver Plated Copper,NYLWP
@@ -511,17 +512,15 @@ XSNW026,0.00012608,0.026,Electric Guitar,NYXL,XSNW
 XSNW028,0.00014479,0.028,Electric Guitar,NYXL,XSNW
 XSNW030,0.00016961,0.03,Electric Guitar,NYXL,XSNW
 XSNW032,0.00018936,0.032,Electric Guitar,NYXL,XSNW
-U3AGWNP034-NPK,0.00021031,0.034,Electric Guitar,NYXL,XSNW
+XSNW034,0.00021031,0.034,Electric Guitar,NYXL,XSNW
 XSNW036,0.00023247,0.036,Electric Guitar,NYXL,XSNW
 XSNW038,0.00025583,0.038,Electric Guitar,NYXL,XSNW
 XSNW042,0.00031252,0.042,Electric Guitar,NYXL,XSNW
-U3AGWNP044,0.00033956,0.044,Electric Guitar,NYXL,XSNW
-U3AGWNP044-NPK,0.00033956,0.044,Electric Guitar,NYXL,XSNW
+XSNW044,0.00033956,0.044,Electric Guitar,NYXL,XSNW
 XSNW046,0.00036781,0.046,Electric Guitar,NYXL,XSNW
 XSNW049,0.00041243,0.049,Electric Guitar,NYXL,XSNW
 XSNW052,0.00045977,0.052,Electric Guitar,NYXL,XSNW
-U3AGWNP056,0.00054833,0.056,Electric Guitar,NYXL,XSNW
-U3AGWNP056-NP,0.00054833,0.056,Electric Guitar,NYXL,XSNW
+XSNW056,0.00054833,0.056,Electric Guitar,NYXL,XSNW
 XSPB022,9.7982e-05,0.022,Acoustic Guitar,Phosphor Bronze,XSPB
 XSPB023,0.0001078,0.023,Acoustic Guitar,Phosphor Bronze,XSPB
 XSPB024,0.00011612,0.024,Acoustic Guitar,Phosphor Bronze,XSPB
