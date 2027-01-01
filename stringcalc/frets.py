@@ -9,6 +9,8 @@ For example:
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 import numpy.typing as npt  # v1.21 needed
 import pandas as pd
@@ -20,7 +22,9 @@ from ._ureg import QLike, _check_positive, _normalize_input, ureg
 
 
 def distance_et(
-    n: int | npt.ArrayLike, *, L: float | QLike
+    n: float | np.integer | np.floating | Sequence[float] | npt.NDArray[np.integer | np.floating],
+    *,
+    L: float | QLike,
 ) -> np.float64 | npt.NDArray[np.float64] | Quantity:
     r"""Exact equal-temperament distance from nut for fret(s) `n` for scale length `L`.
 
