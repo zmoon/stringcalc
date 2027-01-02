@@ -410,6 +410,28 @@ def frets(
     pprint_table(df, title=f"Fret distances for L={L_title}", float_format=float_format)
 
 
+@app.command()
+@_maybe_export_output
+def fret(
+    distance: str = typer.Argument(..., help="Distance from the nut, e.g. '325 mm'."),
+    L: str = typer.Option(..., "-L", "--scale-length", help="Scale length, e.g. '650 mm'."),
+    nearest: bool = typer.Option(False, "--nearest", help="Round to the nearest fret number."),
+):
+    """Calculate the fractional fret number for a distance from the nut.
+
+    If only one input has units, both measurements use those units.
+    """
+    from .frets import fret_from_distance
+
+    d = _cli_val(distance, dim="[length]")
+    length = _cli_val(L, dim="[length]")
+    try:
+        n = fret_from_distance(d, L=length)
+    except ValueError as e:
+        error(str(e), rc=2)
+    console.print(round(n) if nearest else n)
+
+
 _RE_LENGTH_SPEC = re.compile(r"(?P<a>[0-9]+|[ns])-(?P<b>[0-9]+|[ns])=(?P<d>.+)")
 
 
